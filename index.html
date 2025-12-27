@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mateo — Projects</title>
+
+  <!-- Font: Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Frame -->
+  <div class="frameOverlay" aria-hidden="true"></div>
+
+  <!-- Bottom menu in the bottom frame strip -->
+  <div class="bottomNav" aria-label="Quick navigation">
+    <div class="navInner">
+      <button class="navBtn" type="button" data-scroll="#top">top</button>
+      <button class="navBtn" type="button" data-scroll="#projects">projects</button>
+      <button class="navBtn" type="button" data-scroll="#about">about me</button>
+    </div>
+  </div>
+
+  <main id="top" class="content">
+    <header>
+      <div class="textBlock">
+        <div class="kicker">Portfolio</div>
+        <h1>Mateo Noriega Minguez</h1>
+
+        <p class="intro" id="intro">
+          I design embedded and software systems with a focus on reliability, clarity, and maintainability. My work is shaped by constraints introduced through coursework and real hardware environments. I aim to build systems that are easy to debug, extend, and reason about, and I place strong importance on writing clear, well-documented code so that my work is easy to review and understand by others. I care about correctness and thoughtful design, and I take the time to explain my decisions through both code and documentation.
+        </p>
+
+        <div class="sectionTitle" id="projects">Projects</div>
+      </div>
+    </header>
+
+    <!-- Projects centered like the text block, but cards have extra side margins -->
+    <div class="projectsOuter">
+      <div class="projectsWrap">
+        <section class="projects" aria-label="Projects list">
+
+          <!-- PROJECT 1: BYAI Drone Companion -->
+          <div class="projectFrame">
+            <article class="projectCard projectCard--swap" style="z-index: 1;" tabindex="0" aria-label="BYAI Drone Companion project card">
+              <div class="projectSlides">
+
+                <!-- Pattern 1 (ALWAYS visible) -->
+                <section class="projectFace projectFace--p1">
+                  <div class="projectHeaderRow">
+                    <h2 class="projectName">BYAI Drone Companion</h2>
+                    <div class="projectMeta">
+                      <div>2025</div>
+                      <div>Embedded / Networking</div>
+                    </div>
+                  </div>
+
+                  <div class="projectLayout">
+                    <!-- Cover image -->
+                    <div class="projectImage" style="--img:url('Images/Project 1 Cover.jpg');" aria-label="Project cover image"></div>
+
+                    <div class="projectDetails">
+                      <div class="detailRow">
+                        <div class="detailLabel">Timeframe</div>
+                        <div class="detailValue">45 days</div>
+                      </div>
+
+                      <div class="detailRow">
+                        <div class="detailLabel">Context</div>
+                        <div class="detailValue">Final project for ENSC 351 — Embedded and Real Time System Software</div>
+                      </div>
+
+                      <div class="detailRow">
+                        <div class="detailLabel">Constraint</div>
+                        <div class="detailValue">Must use the BeagleBone Y-AI board</div>
+                      </div>
+
+                      <div class="detailHint">
+                        Hover to see notes ↓
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="projectBottom">
+                    <span class="pill">C</span>
+                    <span class="pill">MAVLink</span>
+                    <span class="pill">UDP</span>
+                    <span class="pill">Ardupilot</span>
+
+                    <!-- Linkable pills -->
+                    <a class="pill pillLink" href="https://github.com/MateoN307/BYAI-Drone-Communication.git" target="_blank" rel="noopener noreferrer">repo</a>
+                    <a class="pill pillLink" href="https://docs.google.com/document/d/1P4_Pq9NpB9nXSiO1-MJ6FL8zsKEpM9AGr158wLZmz_c/edit?usp=sharing" target="_blank" rel="noopener noreferrer">write-up</a>
+                  </div>
+                </section>
+
+                <!-- Pattern 2 (HIDDEN until hover, appears UNDER pills) -->
+                <section class="projectFace projectFace--p2">
+                  <div class="projectHeaderRow">
+                    <h3 class="projectSwapTitle">BYAI Drone Companion — Notes</h3>
+                    <div class="projectMeta">
+                      <div>Hover out</div>
+                      <div>to return</div>
+                    </div>
+                  </div>
+
+                  <div class="projectNotes">
+                    <div class="noteSection">
+                      <div class="noteTitle">Key decisions</div>
+                      <ul class="noteList">
+                        <li>Ground station communication over UDP with custom command messages</li>
+                        <li>Flight controller communication over UART / MAVLink</li>
+                        <li>Parts and connections were handpicked with initial lack of knowledge for compatibility</li>
+                      </ul>
+                    </div>
+
+                    <div class="noteSection">
+                      <div class="noteTitle">Failures / debugging</div>
+                      <ul class="noteList">
+                        <li>
+                          <span class="noteEm">Issue:</span> Motors not powering up reliably<br>
+                          <span class="noteEm">Fix:</span> Wired the ESC through a different port, built a custom harness (wire ordering), and adjusted FC firmware configuration parameters
+                        </li>
+                        <li>
+                          <span class="noteEm">Issue:</span> GPS inconsistent / no fix<br>
+                          <span class="noteEm">Fix:</span> Changed FC firmware configuration parameters, used a specific pin set to start communicating with the module, then used “MiniGPS” to tune refresh + baud rate to lock enough satellites
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="noteSection">
+                      <div class="noteTitle">Images available</div>
+                      <div class="noteText">Architecture diagram.</div>
+                      <div style="height: 12px;"></div>
+                      <div class="projectImage" style="--img:url('Images/Project 1 Artifact 1.png');" aria-label="Architecture diagram image"></div>
+                    </div>
+                  </div>
+                </section>
+
+              </div>
+            </article>
+          </div>
+
+          <!-- PROJECT 2: VHDL Execution Unit -->
+          <div class="projectFrame">
+            <article class="projectCard projectCard--swap" style="z-index: 1;" tabindex="0" aria-label="VHDL Execution Unit project card">
+              <div class="projectSlides">
+
+                <!-- Pattern 1 (always visible) -->
+                <section class="projectFace projectFace--p1">
+                  <div class="projectHeaderRow">
+                    <h2 class="projectName">VHDL Execution Unit</h2>
+                    <div class="projectMeta">
+                      <div>2025</div>
+                      <div>VHDL / Digital Design</div>
+                    </div>
+                  </div>
+
+                  <div class="projectLayout">
+                    <!-- Cover image -->
+                    <div
+                      class="projectImage"
+                      style="--img:url('Images/Project\ 2\ Cover.png');"
+                      aria-label="VHDL Execution Unit project cover"
+                    ></div>
+
+                    <div class="projectDetails">
+                      <div class="detailRow">
+                        <div class="detailLabel">Timeframe</div>
+                        <div class="detailValue">14 days</div>
+                      </div>
+
+                      <div class="detailRow">
+                        <div class="detailLabel">Context</div>
+                        <div class="detailValue">
+                          Final project summarizing learned design skills in ENSC 350 — Digital Systems Design
+                        </div>
+                      </div>
+
+                      <div class="detailRow">
+                        <div class="detailLabel">Constraint</div>
+                        <div class="detailValue">
+                          Implementation of 6 architectures across 2 FPGA boards
+                        </div>
+                      </div>
+
+                      <div class="detailHint">
+                        Hover to see notes ↓
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="projectBottom">
+                    <span class="pill">VHDL</span>
+                    <span class="pill">Quartus</span>
+                    <span class="pill">ModelSim</span>
+                    <span class="pill">Private repo</span>
+                    <span class="pill">Ask me about it</span>
+                  </div>
+                </section>
+
+                <!-- Pattern 2 (hover-expanded notes) -->
+                <section class="projectFace projectFace--p2">
+                  <div class="projectHeaderRow">
+                    <h3 class="projectSwapTitle">VHDL Execution Unit — Notes</h3>
+                    <div class="projectMeta">
+                      <div>Hover out</div>
+                      <div>to return</div>
+                    </div>
+                  </div>
+
+                  <div class="projectNotes">
+                    <div class="noteSection">
+                      <div class="noteTitle">Key decisions</div>
+                      <ul class="noteList">
+                        <li>Brent–Kung adder for balance of cost and performance</li>
+                        <li>Full look-ahead adder for performance optimization</li>
+                        <li>Ripple adder for cost optimization</li>
+                        <li>Barrel shifter maximizing fan-out while minimizing depth</li>
+                        <li>Barrel shifter minimizing fan-out with log₂ depth</li>
+                      </ul>
+                    </div>
+
+                    <div class="noteSection">
+                      <div class="noteTitle">Failures / debugging</div>
+                      <ul class="noteList">
+                        <li>
+                          <span class="noteEm">Issue:</span> Wiring inside the ExU created signals faster than the results they produced<br>
+                          <span class="noteEm">Fix:</span> Reworked signal paths and staged logic to align propagation timing
+                        </li>
+                        <li>
+                          <span class="noteEm">Issue:</span> Testbench did not measure propagation delay correctly<br>
+                          <span class="noteEm">Fix:</span> Corrected timing assertions and measurement windows
+                        </li>
+                        <li>
+                          <span class="noteEm">Issue:</span> Test vectors did not scale across operand sizes<br>
+                          <span class="noteEm">Fix:</span> Refined vector generation to respect instruction width boundaries
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="noteSection">
+                      <div class="noteTitle">Images available</div>
+
+                      <div class="noteMedia">
+                        <div class="noteCaption">Testbench diagram</div>
+                        <div class="projectImage" style="--img:url('Images/Project\ 2\ Artifact\ 1.png');"></div>
+                      </div>
+
+                      <div class="noteMedia">
+                        <div class="noteCaption">RTL views of adder and shifter</div>
+                        <div class="projectImage" style="--img:url('Images/Project\ 2\ Artifact\ 2.png');"></div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+              </div>
+            </article>
+          </div>
+
+          <!-- PROJECT 3: RISC-V Pipelined CPU Emulator -->
+          <div class="projectFrame">
+            <article class="projectCard projectCard--swap" style="z-index: 1;" tabindex="0" aria-label="RISC-V Pipelined CPU Emulator project card">
+              <div class="projectSlides">
+
+                <!-- Pattern 1 (always visible) -->
+                <section class="projectFace projectFace--p1">
+                  <div class="projectHeaderRow">
+                    <h2 class="projectName">RISC-V Pipelined CPU Emulator</h2>
+                    <div class="projectMeta">
+                      <div>2024</div>
+                      <div>Computer Architecture</div>
+                    </div>
+                  </div>
+
+                  <div class="projectLayout">
+                    <!-- Cover image -->
+                    <div
+                      class="projectImage"
+                      style="--img:url('Images/Project\ 3\ Cover.png');"
+                      aria-label="RISC-V Pipelined CPU Emulator project cover"
+                    ></div>
+
+                    <div class="projectDetails">
+                      <div class="detailRow">
+                        <div class="detailLabel">Timeframe</div>
+                        <div class="detailValue">30–40 days</div>
+                      </div>
+
+                      <div class="detailRow">
+                        <div class="detailLabel">Context</div>
+                        <div class="detailValue">
+                          Final project for ENSC 254 — Introduction to Computer Organization
+                        </div>
+                      </div>
+
+                      <div class="detailRow">
+                        <div class="detailLabel">Constraint</div>
+                        <div class="detailValue">
+                          Emulate instruction behavior and handle hazards while implementing cache + TLB for virtual memory
+                        </div>
+                      </div>
+
+                      <div class="detailHint">
+                        Hover to see notes ↓
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="projectBottom">
+                    <span class="pill">C</span>
+                    <span class="pill">RISC-V 32I ISA</span>
+                    <span class="pill">Private repo</span>
+                    <span class="pill">Ask me about it</span>
+
+                    <!-- Linkable pills -->
+                    <a class="pill pillLink" href="https://drive.google.com/file/d/1-3u5MxoCO2GFxJyiwnfSRft7J55C6DHt/view?usp=sharing" target="_blank" rel="noopener noreferrer">report</a>
+                  </div>
+                </section>
+
+                <!-- Pattern 2 (hover-expanded notes) -->
+                <section class="projectFace projectFace--p2">
+                  <div class="projectHeaderRow">
+                    <h3 class="projectSwapTitle">RISC-V Pipelined CPU Emulator — Notes</h3>
+                    <div class="projectMeta">
+                      <div>Hover out</div>
+                      <div>to return</div>
+                    </div>
+                  </div>
+
+                  <div class="projectNotes">
+                    <div class="noteSection">
+                      <div class="noteTitle">Failures / debugging</div>
+                      <div class="noteText">
+                        Large amount of issues with the functioning implementation of the virtual memory / cache and all related systems.
+                      </div>
+                    </div>
+
+                    <div class="noteSection">
+                      <div class="noteTitle">Images available</div>
+
+                      <div class="noteMedia">
+                        <div class="noteCaption">Datapath for Forwarding</div>
+                        <div class="projectImage" style="--img:url('Images/Project\ 3\ Artifact\ 1.png');"></div>
+                      </div>
+
+                      <div class="noteMedia">
+                        <div class="noteCaption">Extract from output in a cycle</div>
+                        <div class="projectImage" style="--img:url('Images/Project\ 3\ Artifact\ 2.png');"></div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+              </div>
+            </article>
+          </div>
+
+          <!-- PROJECT 4: Portfolio website -->
+          <div class="projectFrame">
+            <article class="projectCard projectCard--swap" style="z-index: 1;" tabindex="0" aria-label="Portfolio website project card">
+              <div class="projectSlides">
+
+                <!-- Pattern 1 (always visible) -->
+                <section class="projectFace projectFace--p1">
+                  <div class="projectHeaderRow">
+                    <h2 class="projectName">Portfolio website</h2>
+                    <div class="projectMeta">
+                      <div>2025</div>
+                      <div>Web / UI</div>
+                    </div>
+                  </div>
+
+                  <div class="projectLayout">
+                    <!-- Cover image -->
+                    <div
+                      class="projectImage"
+                      style="--img:url('Images/Project\ 4\ Cover.png');"
+                      aria-label="Portfolio website cover"
+                    ></div>
+
+                    <div class="projectDetails">
+                      <div class="detailRow">
+                        <div class="detailLabel">Timeframe</div>
+                        <div class="detailValue">1 week</div>
+                      </div>
+
+                      <div class="detailRow">
+                        <div class="detailLabel">Context</div>
+                        <div class="detailValue">
+                          Built during vacation as a minimalist website to complement my CV
+                        </div>
+                      </div>
+
+                      <div class="detailRow">
+                        <div class="detailLabel">Constraint</div>
+                        <div class="detailValue">
+                          Single-page, minimalist layout optimized for quick project overviews
+                        </div>
+                      </div>
+
+                      <div class="detailHint">
+                        Hover to see notes ↓
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="projectBottom">
+                    <span class="pill">html</span>
+                    <span class="pill">css</span>
+                    <span class="pill">js</span>
+
+                    <!-- Linkable pills -->
+                    <a class="pill pillLink" href="https://github.com/MateoN307/Portfolio-Website.git" target="_blank" rel="noopener noreferrer">repo</a>
+                    <a class="pill pillLink" href="https://www.flaticon.com/free-icons/portfolio" target="_blank" rel="noopener noreferrer">Image attribution</a>
+                  </div>
+                </section>
+
+                <!-- Pattern 2 (hover-expanded notes) -->
+                <section class="projectFace projectFace--p2">
+                  <div class="projectHeaderRow">
+                    <h3 class="projectSwapTitle">Portfolio website — Notes</h3>
+                    <div class="projectMeta">
+                      <div>Hover out</div>
+                      <div>to return</div>
+                    </div>
+                  </div>
+
+                  <div class="projectNotes">
+                    <div class="noteSection">
+                      <div class="noteTitle">Key decisions</div>
+                      <div class="noteText">
+                        Designed to present clear, summarized project information for quick scanning,
+                        while still supporting deeper detail through hover-expanded notes.
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+              </div>
+            </article>
+          </div>
+
+          <!-- PROJECT 5: Raspberry Pi – Pi-hole -->
+          <div class="projectFrame">
+            <article class="projectCard projectCard--swap" style="z-index: 1;" tabindex="0" aria-label="Raspberry Pi Pi-hole project card">
+              <div class="projectSlides">
+
+                <!-- Pattern 1 (always visible) -->
+                <section class="projectFace projectFace--p1">
+                  <div class="projectHeaderRow">
+                    <h2 class="projectName">Raspberry Pi — Pi-hole</h2>
+                    <div class="projectMeta">
+                      <div>2023</div>
+                      <div>Networking / Systems</div>
+                    </div>
+                  </div>
+
+                  <div class="projectLayout">
+                    <!-- Cover image -->
+                    <div
+                      class="projectImage"
+                      style="--img:url('Images/Project\ 5\ Cover.png');"
+                      aria-label="Pi-hole admin dashboard cover"
+                    ></div>
+
+                    <div class="projectDetails">
+                      <div class="detailRow">
+                        <div class="detailLabel">Context</div>
+                        <div class="detailValue">
+                          Personal infrastructure project to reduce trackers and advertisements across the home network
+                        </div>
+                      </div>
+
+                      <div class="detailRow">
+                        <div class="detailLabel">Constraint</div>
+                        <div class="detailValue">
+                          Must not degrade home Wi-Fi performance and remain reliable for other users on the network
+                        </div>
+                      </div>
+
+                      <div class="detailHint">
+                        Hover to see notes ↓
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="projectBottom">
+                    <span class="pill">DNS</span>
+                    <span class="pill">Network</span>
+
+                    <!-- Linkable pills -->
+                    <a class="pill pillLink" href="https://github.com/pi-hole/pi-hole.git" target="_blank" rel="noopener noreferrer">Cloned repo</a>
+                  </div>
+                </section>
+
+                <!-- Pattern 2 (hover-expanded notes) -->
+                <section class="projectFace projectFace--p2">
+                  <div class="projectHeaderRow">
+                    <h3 class="projectSwapTitle">Raspberry Pi — Pi-hole — Notes</h3>
+                    <div class="projectMeta">
+                      <div>Hover out</div>
+                      <div>to return</div>
+                    </div>
+                  </div>
+
+                  <div class="projectNotes">
+                    <div class="noteSection">
+                      <div class="noteTitle">Key decisions</div>
+                      <div class="noteText">
+                        Used Ethernet for stability and configured SSH access to allow remote maintenance and updates without physical access.
+                      </div>
+                    </div>
+
+                    <div class="noteSection">
+                      <div class="noteTitle">Failures / debugging</div>
+                      <div class="noteText">
+                        Encountered issues when changing the router’s default DNS server, requiring router-specific configuration workarounds.
+                      </div>
+                    </div>
+
+                    <div class="noteSection">
+                      <div class="noteTitle">Images available</div>
+                      <div class="noteText">
+                        Screenshot of Pi-hole admin panel.
+                      </div>
+
+                      <div style="height: 12px;"></div>
+
+                      <div class="projectImage" style="--img:url('Images/Project\ 5\ Artifact\ 1\ \(nothing\).png');"></div>
+                    </div>
+                  </div>
+                </section>
+
+              </div>
+            </article>
+          </div>
+
+
+          <!-- Footer -->
+          <section class="about" id="about" aria-label="About me">
+            <div class="footerBlock">
+              <div class="footerTitle">about me</div>
+
+              <div class="footerRow">
+                <span class="footerLabel">email</span>
+                <a class="footerLink" href="mailto:mateonoriega307@gmail.com">mateonoriega307@gmail.com</a>
+              </div>
+
+              <div class="footerRow">
+                <span class="footerLabel">links</span>
+                <div class="footerLinks">
+                  <a class="footerLink" href="https://github.com/MateoN307" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a class="footerLink" href="https://www.linkedin.com/in/mateo-noriega-129768257/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                  <a class="footerLink" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+                </div>
+              </div>
+
+              <div class="footerRow">
+                <span class="footerLabel">location</span>
+                <span class="footerValue">Spain / Canada</span>
+              </div>
+            </div>
+          </section>
+
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

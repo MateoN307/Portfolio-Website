@@ -1,0 +1,572 @@
+:root {
+  --bg: #121316;
+  --panel: #171a1f;
+
+  --text-dim: #a7afbd;
+  --text: #e9eef7;
+  --muted: #8a93a3;
+
+  /* Frame */
+  --frame: #d8d0c4;
+  --frame-sides: 10px;
+  --frame-bottom: 35px;
+
+  /* Inner cutout radius */
+  --inner-radius: 8px;
+
+  /* Layout */
+  --maxw: 1600px;
+  --pad-x: 18px;
+  --pad-top: 28px;
+  --pad-bottom: 18px;
+
+  /* Centered text block */
+  --text-block: 980px;
+  --text-pad-top: 48px;
+
+  /* Cards */
+  --cards-pad: 28px;
+  --sticky-top: 10px;
+  --card-gap: 14px;
+
+  /* Bottom menu */
+  --nav-gap: 8px;
+  --nav-font: 9px;
+  --nav-pad-y: 4px;
+  --nav-pad-x: 9px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ===== Frame cutout (square outer, rounded inner) ===== */
+.frameOverlay {
+  position: fixed;
+  top: var(--frame-sides);
+  left: var(--frame-sides);
+  right: var(--frame-sides);
+  bottom: var(--frame-bottom);
+
+  border-radius: var(--inner-radius);
+  box-shadow: 0 0 0 9999px var(--frame);
+
+  pointer-events: none;
+  z-index: 999999;
+}
+
+/* Content wrapper: keep content inside the frame */
+.content {
+  width: min(var(--maxw), 100vw);
+  margin: 0 auto;
+
+  padding-left: calc(var(--pad-x) + var(--frame-sides));
+  padding-right: calc(var(--pad-x) + var(--frame-sides));
+  padding-top: calc(var(--pad-top) + var(--frame-sides));
+  padding-bottom: calc(var(--pad-bottom) + var(--frame-bottom));
+}
+
+/* ===== Global text block spacing ===== */
+.textBlock {
+  width: min(var(--text-block), 100%);
+  margin: 0 auto;
+  text-align: left;
+}
+
+header {
+  padding-top: var(--text-pad-top);
+  padding-bottom: 30px;
+}
+
+.kicker {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.intro {
+  width: 100%;
+  max-width: 92ch;
+  line-height: 1.65;
+  font-size: 19px;
+  margin: 0;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--text-dim);
+}
+
+.intro .ch {
+  color: var(--text-dim);
+  transition: color 60ms linear;
+  white-space: normal;
+}
+
+.sectionTitle {
+  margin: 44px 0 18px;
+  font-size: 13px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ===== Projects area ===== */
+.projectsOuter {
+  width: min(var(--text-block), 100%);
+  margin: 0 auto;
+}
+
+.projectsWrap {
+  padding: 0 var(--cards-pad);
+}
+
+.projects { margin-top: 10px; }
+
+/*
+ * Each project card lives inside a frame that reserves extra vertical space
+ * while the card is sticky. Previously this was hard-coded to a large
+ * value (160vh + gap), which caused subsequent cards to overlap when
+ * Pattern 2 notes expanded. Instead of a fixed height, this height
+ * should be driven by the CSS custom property `--frame-h` so that
+ * JavaScript can size it dynamically based on the content of Pattern 2.
+ * A sensible fallback is still provided for cases where JS fails.
+ */
+.projectFrame {
+  position: relative;
+  /* dynamic spacer height: JS measures the notes section (Pattern 2)
+     and writes the value to `--p2-max` on the frame.  We then
+     calculate the total height as the measured notes height plus
+     80vh of additional scroll room and the normal card gap.  When
+     `--p2-max` isn’t set yet, this falls back to 0 so that the
+     layout at least preserves space for the sticky card. */
+  /* Reserve enough space for the sticky card and its expanded notes.
+     We add 120vh of extra scroll room so that even if JS fails to
+     measure the notes height, the next project will not collide.
+     Tune this constant as needed. */
+  height: calc(var(--p2-max, 0px) + 75vh + var(--card-gap));
+  padding: 0;
+  margin-bottom: 22px;
+}
+
+.projectFrame:not(:last-child) {
+  margin-bottom: var(--card-gap);
+}
+
+.projectFrame,
+.projectCard {
+  overflow: visible;
+}
+
+/* ===== Project card base ===== */
+.projectCard {
+  position: sticky;
+  top: var(--sticky-top);
+  width: 100%;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+  overflow: hidden;
+  padding: 0;
+
+  /* key fix: don't force the card to viewport height */
+  min-height: 0;
+  height: auto;
+}
+
+
+.projectCard:focus {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.18);
+}
+
+/* ===== NEW interaction: expand Pattern 2 UNDER Pattern 1 ===== */
+.projectSlides {
+  height: auto;
+  display: block;
+  transform: none;
+  transition: none;
+  will-change: auto;
+}
+
+.projectFace {
+  height: auto;
+  padding: 22px 22px 26px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+
+/* Pattern 2 subtle difference + separator */
+.projectFace--p2 {
+  background: rgba(255,255,255,0.02);
+  border-top: 1px solid rgba(255,255,255,0.08);
+
+  /* collapsed by default */
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 0;
+  transform: translateY(-6px);
+
+  transition:
+    max-height 240ms ease,
+    opacity 180ms ease,
+    transform 180ms ease,
+    padding-top 180ms ease,
+    padding-bottom 180ms ease;
+}
+
+/* Expand notes on hover/focus/click-toggle */
+/*
+ * When Pattern 2 is expanded (hover, focus or toggled), its height
+ * should reflect the real content height instead of an arbitrary cap.
+ * JavaScript sets the `--p2-max` custom property on each card; the
+ * fallback of 1200px maintains a reasonable default if JS is disabled.
+ */
+.projectCard--swap:hover .projectFace--p2,
+.projectCard--swap:focus .projectFace--p2,
+.projectCard--swap.isFlipped .projectFace--p2 {
+  max-height: var(--p2-max, 1200px);
+  opacity: 1;
+  overflow: visible;
+  padding-top: 22px;
+  padding-bottom: 26px;
+  transform: translateY(0);
+}
+
+/* IMPORTANT: remove old slide-up behavior */
+.projectCard--swap:hover .projectSlides,
+.projectCard--swap.isFlipped .projectSlides,
+.projectCard--swap:focus .projectSlides {
+  transform: none;
+}
+
+/* ===== Header row within a face ===== */
+.projectHeaderRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: start;
+}
+
+.projectName {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.projectSwapTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.projectMeta {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ===== Pattern 1 layout: image + details ===== */
+.projectLayout {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.projectImage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+
+  background-color: rgba(255,255,255,0.04);
+  background-image: var(--img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+/* Details block */
+.projectDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detailRow {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.detailLabel {
+  color: rgba(233,238,247,0.55);
+  font-size: 12px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+
+.detailValue {
+  color: rgba(233,238,247,0.86);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.detailHint {
+  margin-top: 8px;
+  color: rgba(233,238,247,0.45);
+  font-size: 12px;
+}
+
+/* ===== Bottom pills ===== */
+.projectBottom {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin-top: 18px;
+}
+
+.pill {
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.03);
+  color: rgba(233,238,247,0.85);
+  display: inline-flex;
+  align-items: center;
+}
+
+.pillLink:hover {
+  text-decoration: none;
+  background: rgba(255,255,255,0.05);
+}
+
+/* ===== Notes ===== */
+.projectNotes {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.noteSection {
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.10);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.noteTitle {
+  color: rgba(233,238,247,0.55);
+  font-size: 12px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.noteMedia {
+  margin: 14px 0;         /* space above + below each image block */
+}
+
+.projectFace--p2 {
+  padding-bottom: 40px !important;
+}
+
+.noteList {
+  margin: 0;
+  padding-left: 18px;
+  color: rgba(233,238,247,0.86);
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.noteList li + li { margin-top: 10px; }
+
+.noteText {
+  color: rgba(233,238,247,0.86);
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.noteEm {
+  color: rgba(233,238,247,0.60);
+  font-weight: 700;
+}
+
+/* ===== Footer-style About ===== */
+.about {
+  margin-top: 48px;
+  padding-top: 22px;
+  padding-bottom: 8px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.footerBlock {
+  width: min(var(--text-block), 100%);
+  margin: 0 auto;
+  text-align: left;
+}
+
+.footerTitle {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.footerRow {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 6px 0;
+}
+
+.footerLabel {
+  color: rgba(233,238,247,0.55);
+  font-size: 12px;
+  text-transform: lowercase;
+}
+
+.footerValue {
+  color: rgba(233,238,247,0.82);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footerLink {
+  color: rgba(233,238,247,0.86);
+  font-size: 13px;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.footerLink:hover { text-decoration: underline; }
+
+/* ===== Bottom nav ===== */
+.bottomNav {
+  position: fixed;
+  left: var(--frame-sides);
+  right: var(--frame-sides);
+  bottom: 0;
+  height: var(--frame-bottom);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 1000001;
+  pointer-events: none;
+}
+
+.navInner {
+  pointer-events: auto;
+  display: inline-flex;
+  gap: var(--nav-gap);
+  align-items: center;
+  background: transparent;
+  transform: translateY(-1px);
+}
+
+.navBtn {
+  line-height: 1;
+  font: inherit;
+  font-size: var(--nav-font);
+  letter-spacing: 0.02em;
+
+  padding: var(--nav-pad-y) var(--nav-pad-x);
+  border-radius: 999px;
+
+  border: 1px solid rgba(18,19,22,0.32);
+  background: rgba(18,19,22,0.12);
+  color: rgba(18,19,22,0.96);
+  box-shadow: 0 2px 10px rgba(18,19,22,0.18);
+
+  cursor: pointer;
+  transition: background 120ms ease, transform 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+.navBtn:hover {
+  transform: translateY(-1px);
+  background: rgba(18,19,22,0.18);
+  border-color: rgba(18,19,22,0.45);
+  box-shadow:
+    0 2px 10px rgba(18,19,22,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.35);
+}
+
+/* ===== Responsive tweaks ===== */
+@media (max-width: 900px) {
+  :root {
+    --pad-x: 14px;
+    --text-block: 740px;
+    --cards-pad: 18px;
+    --inner-radius: 10px;
+    --nav-font: 10px;
+    --nav-pad-x: 10px;
+  }
+  .projectLayout { grid-template-columns: 1fr; }
+  .detailRow { grid-template-columns: 100px 1fr; }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --pad-x: 10px;
+    --pad-top: 20px;
+    --text-pad-top: 36px;
+    --sticky-top: 8px;
+
+    --cards-pad: 10px;
+
+    --nav-gap: 8px;
+    --nav-font: 9px;
+    --nav-pad-x: 9px;
+
+    --inner-radius: 10px;
+  }
+
+  .footerRow { grid-template-columns: 70px 1fr; }
+  .detailRow { grid-template-columns: 90px 1fr; }
+}
