@@ -373,7 +373,13 @@ h1 {
 
 .pillLink:hover {
   text-decoration: none;
-  background: rgba(255,255,255,0.05);
+  background: rgba(140, 180, 255, 0.22);
+}
+
+.pillLink {
+  border-color: rgba(140, 180, 255, 0.75);
+  background: rgba(140, 180, 255, 0.12);
+  color: rgba(190, 215, 255, 0.98);
 }
 
 /* ===== Notes ===== */
